@@ -26,6 +26,9 @@ export const dirs = {
   ldk: 'ldk',
   gossip: 'gossip',
   handoff: 'handoff',
+  // The Bitcoin node chosen in Allod's Settings, for the gossip service: a folder
+  // of its own, since the handoff folder holds the node's macaroon.
+  gossipSource: 'gossip-source',
   control: 'control',
   bitcoind: 'bitcoind',
 } as const

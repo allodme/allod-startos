@@ -156,7 +156,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
   const gossipSub = sdk.SubContainer.of(
     effects,
     { imageId: 'gossip' },
-    sdk.Mounts.of().mountVolume(vol(dirs.gossip, '/data')),
+    sdk.Mounts.of()
+      .mountVolume(vol(dirs.gossip, '/data'))
+      .mountVolume({ ...vol(dirs.gossipSource, '/source'), readonly: true }),
     'gossip',
   )
   const allodSub = sdk.SubContainer.of(
@@ -165,7 +167,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
     sdk.Mounts.of()
       .mountVolume(vol(dirs.allod, '/data'))
       .mountVolume(vol(dirs.handoff, '/handoff'))
-      .mountVolume(vol(dirs.control, '/control')),
+      .mountVolume(vol(dirs.control, '/control'))
+      .mountVolume(vol(dirs.gossipSource, '/gossip')),
     'allod',
   )
   // StartOS mounts volumes root-owned; every image runs as uid 1000.
@@ -292,6 +295,7 @@ exec /usr/local/bin/bitcoind-entrypoint.sh`,
           ALLOD_GOSSIP_BITCOIND_URL: `http://${rpc.address}`,
           BITCOIND_RPC_USER: rpc.user,
           BITCOIND_RPC_PASS: rpc.pass,
+          ALLOD_GOSSIP_BITCOIND_SOURCE: '/source/bitcoind.json',
           ALLOD_GOSSIP_SCAN_INTERVAL_SECS: '86400',
           RUST_LOG: 'info',
         },
@@ -375,6 +379,7 @@ exec /usr/local/bin/bitcoind-entrypoint.sh`,
           ALLOD_STANDBY_BITCOIND_RPC_ADDRESS: external ? bundledRpcAddress : '',
           ALLOD_STANDBY_BITCOIND_RPC_USER: external ? bundledRpcUser : '',
           ALLOD_STANDBY_BITCOIND_RPC_PASS: external ? bundledRpcPass : '',
+          ALLOD_GOSSIP_DIR: '/gossip',
           ALLOD_GOSSIP_SIDECAR_URL: `http://127.0.0.1:${gossipPort}/status`,
           ALLOD_LSPS2_LSP: lsps2Lsp,
           ALLOD_LOG: 'info',
