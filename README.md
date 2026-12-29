@@ -6,7 +6,7 @@
 
 > Everything not listed in this document behaves as upstream Allod. See the
 > Documentation section of `instructions.md` and upstream's
-> [`SPEC.md`](https://github.com/frnandu/allod/blob/master/SPEC.md) (§2.3.6).
+> [`SPEC.md`](https://github.com/allodme/allod/blob/master/SPEC.md) (§2.3.6).
 
 ## Table of Contents
 

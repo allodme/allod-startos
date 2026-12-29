@@ -1,6 +1,6 @@
 # Updating
 
-Upstream is [Allod](https://github.com/frnandu/allod)'s release pipeline: images
+Upstream is [Allod](https://github.com/allodme/allod)'s release pipeline: images
 `docker.io/allodme/allod`, `allod-ldk-server`, `allod-bitcoind` and `allod-gossip`, one
 multi-arch (amd64 + arm64) tag for all four.
 
