@@ -5,8 +5,7 @@
 # Allod on StartOS
 
 > Everything not listed in this document behaves as upstream Allod. See the
-> Documentation section of `instructions.md` and upstream's
-> [`SPEC.md`](https://github.com/allodme/allod/blob/master/SPEC.md) (§2.3.6).
+> Documentation section of `instructions.md`.
 
 ## Table of Contents
 
